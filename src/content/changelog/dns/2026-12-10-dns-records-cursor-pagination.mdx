@@ -1,20 +1,18 @@
 ---
 title: Cursor pagination for listing DNS records
-description: Use the Cloudflare API to page forward or backward through a zone's DNS records without page numbers or total counts.
+description: Use cursors to move forward or backward through a zone's DNS records.
 date: 2026-12-10
 ---
 
-The List DNS Records API now supports cursor pagination. You can move forward or backward through a large zone's records without page numbers or total counts.
+The DNS Records API now lets you page forward or backward through a zone's records using cursors.
 
-To start, send a request with an empty `cursor` parameter:
+To request the first page, send an empty `cursor` parameter:
 
 ```sh
 curl "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/dns_records?cursor=" \
   --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 ```
 
-For the next page, pass `result_info.cursor` as `cursor`. For the previous page, pass `result_info.prev_cursor` as `prev_cursor`. Pass the token unchanged and keep your filters and sort settings the same. When the token for a direction is absent, there are no more pages in that direction.
+For the next page, pass `result_info.cursor` as `cursor`. For the previous page, pass `result_info.prev_cursor` as `prev_cursor`. Pass the token unchanged and keep the same filters and sort settings.
 
-Offset pagination remains the default. Existing requests do not need to change. If you opt in, omit `page`: cursor responses do not include `page`, `total_count`, or `total_pages`. Cursor pagination sorts by record name by default, rather than record type. With `order=content`, it sorts by the first 256 characters of the content.
-
-For more information, refer to the [List DNS Records API reference](/api/resources/dns/subresources/records/methods/list/).
+For more information, refer to the [List DNS Records endpoint](/api/resources/dns/subresources/records/methods/list/).
